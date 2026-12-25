@@ -86,6 +86,27 @@ Examples
          py -m pip download --no-index --find-links=/tmp/wheelhouse -d /tmp/otherwheelhouse SomePackage
 
 
+#. Download a package and its dependencies into the ``vendor`` directory,
+   preferring wheels even if a newer release is only available as a source
+   distribution.
+
+   .. tab:: Unix/macOS
+
+      .. code-block:: shell
+
+         python -m pip download -d vendor --prefer-binary SomePackage
+
+   .. tab:: Windows
+
+      .. code-block:: shell
+
+         py -m pip download -d vendor --prefer-binary SomePackage
+
+   If no compatible wheel satisfies a requirement, pip can still download a
+   source distribution. To make pip fail in that case, use
+   ``--only-binary=:all:`` instead of ``--prefer-binary``.
+
+
 #. Download a package and all of its dependencies with OSX specific interpreter constraints.
    This forces OSX 10.10 or lower compatibility. Since OSX deps are forward compatible,
    this will also match ``macosx_10_9_x86_64``, ``macosx_10_8_x86_64``, ``macosx_10_8_intel``,
